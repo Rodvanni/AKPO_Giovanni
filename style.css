@@ -1,0 +1,311 @@
+/* Variables et reset */
+:root{
+    --couleur-primaire: #0b314a;
+    --couleur-secondaire: #4b301c;
+    --couleur-accent: rgb(203, 79, 79);
+    --couleur-texte: black;
+    --couleur-texte-clair: rgb(255, 255, 255);
+    --couleur-fond: rgb(232, 205, 168);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-fond);
+    overflow-x: hidden;
+}
+
+/* En-tête */
+header {
+    background: linear-gradient(rgba(78, 137, 174, 0.8), rgba(67, 101, 139, 0.9));
+    color: var(--couleur-texte-clair);
+    text-align: center;
+    padding: 2rem 1rem;
+    position: relative;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Navigation */
+nav {
+    background-color: rgb(159, 159, 134);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 1rem;
+    flex-wrap: wrap;
+}
+
+nav li {
+    margin: 0 1rem;
+}
+
+nav a {
+    color: var(--couleur-texte-clair);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    background-color: var(--couleur-accent);
+}
+
+/* Sections principales */
+section {
+    padding: 3rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section h2 {
+    text-align: center;
+    text-decoration: underline;
+    color: var(--couleur-secondaire);
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.section-intro {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* Grille de cartes avec défilement horizontal */
+.cartes-container {
+    margin-top: 2rem;
+}
+
+.cartes-container.horizontal-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 2rem;
+    padding: 1rem 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--couleur-primaire) var(--couleur-fond);
+}
+
+.cartes-container.horizontal-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.cartes-container.horizontal-scroll::-webkit-scrollbar-track {
+    background: var(--couleur-fond);
+    border-radius: 10px;
+}
+
+.cartes-container.horizontal-scroll::-webkit-scrollbar-thumb {
+    background: var(--couleur-primaire);
+    border-radius: 10px;
+}
+
+.carte {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+    min-width: 300px;
+    flex-shrink: 0;
+}
+
+.carte:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.carte-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.carte-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.carte:hover .carte-image img {
+    transform: scale(1.05);
+}
+
+.carte-contenu {
+    padding: 1.5rem;
+}
+
+.carte h3 {
+    color: var(--couleur-primaire);
+    margin-bottom: 0.5rem;
+}
+
+.carte button {
+    background-color: var(--couleur-accent);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: var(--transition);
+}
+
+.carte button:hover {
+    background-color: var(--couleur-secondaire);
+}
+
+/* Section citation */
+.citation {
+    background-color: var(--couleur-primaire);
+    color: var(--couleur-texte-clair);
+    text-align: center;
+    padding: 3rem 1rem;
+    margin: 2rem 0;
+}
+
+.citation blockquote {
+    font-size: 1.5rem;
+    font-style: italic;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Carte interactive */
+.carte-monde {
+    height: 400px;
+    background-color: #e6e6e6;
+    border-radius: 8px;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.point-interactif {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: var(--couleur-accent);
+    border-radius: 50%;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: var(--transition);
+}
+
+.point-interactif:hover {
+    transform: translate(-50%, -50%) scale(1.5);
+}
+
+.info-bulle {
+    position: absolute;
+    background-color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+    z-index: 10;
+    width: 200px;
+}
+
+/* Formulaire de partage */
+.form-partage {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 2rem;
+}
+
+.form-groupe {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+button {
+    background-color: var(--couleur-accent);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+button:hover {
+    background-color: var(--couleur-secondaire);
+}
+
+/* Pied de page */
+footer {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-texte-clair);
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    nav li {
+        margin: 0.5rem 0;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .cartes-container.horizontal-scroll {
+        gap: 1rem;
+    }
+    
+    .carte {
+        min-width: 280px;
+    }
+}
